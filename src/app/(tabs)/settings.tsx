@@ -1,7 +1,9 @@
 import Constants from 'expo-constants';
+import { useState } from 'react';
 import { Pressable, StyleSheet, Switch, Text, View } from 'react-native';
 
 import { useSession } from '@/auth/session';
+import { sendTestError, sentryEnabled } from '@/lib/sentry';
 import { PlaceholderNote } from '@/components/placeholder-note';
 import { Screen } from '@/components/screen';
 import { StateColors } from '@/theme/colors';
@@ -29,6 +31,7 @@ export default function SettingsScreen() {
   const c = useColors();
   const { session, signOut } = useSession();
   const { preference, setPreference } = useThemePreference();
+  const [testSent, setTestSent] = useState(false);
 
   return (
     <Screen underTabs>
@@ -71,6 +74,28 @@ export default function SettingsScreen() {
         <PlaceholderNote>Skeleton: toggles are display only. They save to the server in P3.</PlaceholderNote>
       </View>
 
+      <View style={[styles.card, { backgroundColor: c.card, borderColor: c.border }]}>
+        <Text style={[styles.section, { color: c.textSecondary }]}>DIAGNOSTICS (PILOT)</Text>
+        <Text style={{ color: c.text }}>
+          Crash reporting: {sentryEnabled ? '✅ on' : '⏸ off (no Sentry DSN configured)'}
+        </Text>
+        <Pressable
+          accessibilityRole="button"
+          disabled={!sentryEnabled}
+          onPress={() => {
+            sendTestError();
+            setTestSent(true);
+          }}
+          style={({ pressed }) => [
+            styles.diagButton,
+            { borderColor: c.border, opacity: sentryEnabled ? (pressed ? 0.7 : 1) : 0.4 },
+          ]}>
+          <Text style={{ color: c.text, fontWeight: '600' }}>
+            {testSent ? '✅ Test error sent. Check Sentry' : 'Send test error to Sentry'}
+          </Text>
+        </Pressable>
+      </View>
+
       <Pressable
         accessibilityRole="button"
         onPress={signOut}
@@ -93,6 +118,7 @@ const styles = StyleSheet.create({
   segment: { flexDirection: 'row', borderWidth: 1, borderRadius: 10, overflow: 'hidden' },
   segmentItem: { flex: 1, paddingVertical: 10, alignItems: 'center' },
   segmentText: { fontWeight: '600' },
+  diagButton: { borderWidth: 1, borderRadius: 10, padding: 12, alignItems: 'center' },
   signOut: { borderWidth: 1, borderColor: StateColors.fault, borderRadius: 10, padding: 14, alignItems: 'center' },
   signOutText: { color: StateColors.fault, fontWeight: '700', fontSize: 16 },
   version: { textAlign: 'center', fontSize: 12 },

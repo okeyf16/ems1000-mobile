@@ -4,9 +4,11 @@
   "main": "expo-router/entry",
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
+    "@sentry/react-native": "~8.28.1",
     "@tanstack/react-query": "^5.108.7",
     "expo": "~58.1.4",
     "expo-constants": "~58.0.16",
+    "expo-dev-client": "~58.0.23",
     "expo-image": "~58.0.19",
     "expo-linking": "~58.0.17",
     "expo-router": "~58.1.1",
@@ -44,8 +46,5 @@
     "check": "npm run typecheck && npm run lint && npm test",
     "test": "jest"
   },
-  "private": true,
-  "jest": {
-    "preset": "jest-expo/android"
-  }
+  "private": true
 }

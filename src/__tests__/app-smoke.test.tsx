@@ -7,7 +7,7 @@
  * app). The generator screen's button rules are covered by src/lib/__tests__/command-rules.test.ts.
  */
 import { describe, expect, it, jest } from '@jest/globals';
-import { fireEvent, renderRouter, screen } from 'expo-router/testing-library';
+import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 import { Platform } from 'react-native';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
@@ -21,13 +21,18 @@ describe('app smoke test (Android)', () => {
   });
 
   it('opens on sign-in, then shows the generator list inside the tab bar', async () => {
-    await renderRouter('./src/app', { initialUrl: '/' });
+    const app = await renderRouter('./src/app', { initialUrl: '/' });
 
-    fireEvent.press(screen.getByText('Sign in with Microsoft'));
+    await act(async () => {
+      fireEvent.press(screen.getByText('Sign in with Microsoft'));
+    });
 
     expect(await screen.findByText('My generators')).toBeTruthy();
-    expect(screen.getByText('Sim generator')).toBeTruthy();
+    expect(await screen.findByText('Sim generator')).toBeTruthy();
     expect(screen.getByText('Wokwi test unit')).toBeTruthy();
     expect(screen.getByText('Office backup')).toBeTruthy();
-  });
+
+    app.unmount();
+    // Whole-app start is slow the first time on GitHub's machines (cold cache), so allow 60 s.
+  }, 60_000);
 });

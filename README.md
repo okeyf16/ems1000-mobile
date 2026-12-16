@@ -40,7 +40,7 @@ npx expo start       # starts the dev server and shows a QR code
 
 - **On your Android phone:** install **Expo Go** from the Play Store, then scan the QR code. Phone and computer must be on the same Wi-Fi (in a Codespace, use `npx expo start --tunnel`).
 - **In a browser:** press `w` in the terminal. Good for a quick look; the phone is the real test.
-- From PR #5 you'll install our own **test build** instead of Expo Go, because Microsoft sign-in and push alerts don't work in Expo Go.
+- **Our own test build (EMS-1000 app)** replaces Expo Go for real testing, because Microsoft sign-in, push alerts and crash reporting don't work in Expo Go. One-time setup: [docs/setup/test-build.md](docs/setup/test-build.md). After that, `npx expo start` opens in the EMS-1000 app; `npx expo start --go` still uses Expo Go.
 
 **Checks.** GitHub runs these automatically on every pull request (`.github/workflows/ci.yml`). Run them yourself with:
 
@@ -63,7 +63,9 @@ CI also checks the app still bundles for Android.
 | See the API data shapes | `src/api/types.ts` (mirrors the [API contract](docs/api/pilot-api-contract.md)) |
 | Change the sample data | `src/mocks/devices.ts` |
 | Start/Stop/Reset button rules (and their tests) | `src/lib/command-rules.ts` · `src/lib/__tests__/` |
-| App name, ID, icons | `app.json` |
+| App name, ID, icons, plugins | `app.json` |
+| Cloud build types (development / preview / production) | `eas.json` |
+| Crash reporting (Sentry) | `src/lib/sentry.ts` · Settings → Diagnostics |
 
 `AGENTS.md` holds Expo's own notes for AI coding tools (from the Expo template).
 

@@ -3,8 +3,12 @@ import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import { useState } from 'react';
 
 import { SessionProvider, useSession } from '@/auth/session';
+import { initSentry, Sentry, sentryEnabled } from '@/lib/sentry';
 import { Brand } from '@/theme/colors';
 import { ThemePreferenceProvider, useThemePreference } from '@/theme/theme-preference';
+
+// Start crash reporting as early as possible (does nothing until a Sentry DSN is configured).
+initSentry();
 
 function RootNavigator() {
   const { session } = useSession();
@@ -37,7 +41,7 @@ function ThemedApp() {
   );
 }
 
-export default function RootLayout() {
+function RootLayout() {
   // One query cache for the app's lifetime. Retries off: a failed poll should show, not hide behind retries.
   const [queryClient] = useState(
     () => new QueryClient({ defaultOptions: { queries: { retry: false, refetchOnWindowFocus: true } } }),
@@ -53,3 +57,6 @@ export default function RootLayout() {
     </QueryClientProvider>
   );
 }
+
+// Sentry.wrap catches crashes in any screen and reports them (only when Sentry is configured).
+export default sentryEnabled ? Sentry.wrap(RootLayout) : RootLayout;
