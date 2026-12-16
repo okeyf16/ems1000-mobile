@@ -1,4 +1,4 @@
-# 🗺️ EMS-1000 Mobile App — Plan v1.3
+# 🗺️ EMS-1000 Mobile App — Plan v1.3.1
 
 | | |
 |---|---|
@@ -121,18 +121,20 @@ Design rules: colour **plus** icon (never colour alone), large touch targets, re
 
 ```
 ems1000-mobile/
-├── app/                    # screens (Expo Router — one file per screen)
-│   ├── (auth)/sign-in.tsx
-│   ├── (tabs)/index.tsx    # My generators
-│   ├── (tabs)/alerts.tsx
-│   ├── (tabs)/settings.tsx
-│   └── device/[id].tsx     # Generator detail
 ├── src/
-│   ├── api/                # typed API client
-│   ├── auth/               # Entra sign-in
-│   ├── components/         # tiles, state chip, offline badge, confirm dialog
-│   ├── hooks/              # polling, push registration
-│   └── theme/              # colours, typography
+│   ├── app/                # screens (Expo Router, SDK 58 keeps them in src/app — one file per screen)
+│   │   ├── _layout.tsx     # signed-in vs signed-out screens (Stack.Protected), data cache
+│   │   ├── sign-in.tsx
+│   │   ├── (tabs)/index.tsx    # My generators
+│   │   ├── (tabs)/alerts.tsx
+│   │   ├── (tabs)/settings.tsx
+│   │   └── device/[id].tsx     # Generator detail
+│   ├── api/                # types, HTTP client (10 s timeout), TanStack Query hooks
+│   ├── auth/               # session + secure token storage (Entra sign-in in P2)
+│   ├── components/         # state chip, data age, reading tile, screen wrapper
+│   ├── lib/                # small helpers (formatting)
+│   ├── mocks/              # sample data for the skeleton (removed in P2)
+│   └── theme/              # colours
 ├── assets/
 ├── docs/                   # plan · api · decisions · learning
 ├── tests/

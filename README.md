@@ -3,7 +3,7 @@
 📱 The Android app (Expo / React Native) for monitoring and controlling EMS-1000 generator units.
 It talks to the EMS-1000 staging API, which relays commands to devices through Azure IoT Hub.
 
-> **Status:** Pilot · P0 (docs + setup). No app code yet.
+> **Status:** Pilot · P0. App skeleton in place: all 5 screens with **sample data**; no real sign-in, API calls or commands yet (P1–P2).
 > **Pilot users:** internal team only (Okey, Paul, Emeka).
 
 ## What the pilot app does
@@ -27,6 +27,38 @@ It talks to the EMS-1000 staging API, which relays commands to devices through A
 | Know what the app sends to and gets from the API | [docs/api/pilot-api-contract.md](docs/api/pilot-api-contract.md) |
 | See why things were decided | [docs/decisions/README.md](docs/decisions/README.md) |
 | Learn the Git workflow used here | [docs/learning/L7-git-workflow.md](docs/learning/L7-git-workflow.md) |
+
+## Run it (skeleton)
+
+You need [Node.js](https://nodejs.org/) 22 LTS or newer on your computer, or a GitHub Codespace, which already has it.
+
+```bash
+npm install          # first time only: downloads the libraries
+npx expo start       # starts the dev server and shows a QR code
+```
+
+- **On your Android phone:** install **Expo Go** from the Play Store, then scan the QR code. Phone and computer must be on the same Wi-Fi (in a Codespace, use `npx expo start --tunnel`).
+- **In a browser:** press `w` in the terminal. Good for a quick look; the phone is the real test.
+- From PR #5 you'll install our own **test build** instead of Expo Go, because Microsoft sign-in and push alerts don't work in Expo Go.
+
+**Checks** (the same ones CI runs from PR #4):
+
+```bash
+npm run typecheck    # TypeScript strict
+npm run lint         # code style rules
+```
+
+### Where things are
+
+| You want to… | Look in |
+|---|---|
+| Change a screen | `src/app/` (one file per screen) |
+| Change colours | `src/theme/colors.ts` |
+| See the API data shapes | `src/api/types.ts` (mirrors the [API contract](docs/api/pilot-api-contract.md)) |
+| Change the sample data | `src/mocks/devices.ts` |
+| App name, ID, icons | `app.json` |
+
+`AGENTS.md` holds Expo's own notes for AI coding tools (from the Expo template).
 
 ## Related repos
 
