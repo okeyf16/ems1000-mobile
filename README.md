@@ -48,7 +48,7 @@ npx expo start       # starts the dev server and shows a QR code
 npm run check        # all three below, in order
 npm run typecheck    # TypeScript strict
 npm run lint         # code style rules
-npm test             # tests (src/**/__tests__/*.test.ts)
+npm test             # tests, run as Android (src/**/__tests__/), incl. a whole-app smoke test
 ```
 
 CI also checks the app still bundles for Android.
