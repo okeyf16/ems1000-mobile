@@ -102,7 +102,7 @@ IoT Hub's free tier allows ~8,000 device messages a day, and the simulator has a
 
 | You want to… | Look at |
 |---|---|
-| Change what a screen shows | this repo → `app/…` (from P2) |
+| Change what a screen shows | this repo → `src/app/…` |
 | Change what the API returns | `ems1000-staging/src/api/main.py` |
 | Change how readings are filed or alerts raised | `ems1000-staging/src/function/function_app.py` |
 | Add a table, change IoT Hub or alerts infra | `ems1000-staging/infra/…` (Terraform → HCP plan → you apply) |

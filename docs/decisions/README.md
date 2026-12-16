@@ -17,6 +17,7 @@ Short records of choices that would be costly to reverse. New decisions: copy [`
 | 0011 | 2026-11-24 | **Start/stop only as IoT Hub direct methods**, never via device-twin desired properties or cloud-to-device messages | ✅ Accepted | — |
 | 0012 | 2026-11-24 | **Engineering review adopted in three tiers**: pilot now / pre-MVP / pre-prod (see plan §14) | ✅ Accepted | Each gate |
 | 0013 | 2026-11-24 | **Second review adopted on the same rule**: command ID + "updated X ago" that can't freeze now; **real-hardware test gate is a pre-MVP blocker** | ✅ Accepted | MVP gate |
+| 0014 | 2026-12-16 | **App ID `net.octurion.ems1000`** (Android package + iOS bundle ID), from the company domain octurion.net. App name shown on phones: **EMS-1000** | ✅ Accepted | Permanent once on Google Play |
 
 ## Why each was chosen (one line each)
 
@@ -31,4 +32,5 @@ Short records of choices that would be costly to reverse. New decisions: copy [`
 - **0009** — Keeps the customer app simple and lowers the risk of shipping admin powers to customers.
 - **0011** — Direct methods fail within 15 s if the device is offline, so a start can never arrive late. Twin properties and cloud-to-device messages wait and are delivered on reconnect, possibly much later, which is unsafe for a generator.
 - **0013** — A command ID costs ~2 hours and makes pilot debugging traceable; a display that looks live while the API hangs would hide exactly the failures the pilot exists to find. The simulator can't reproduce real cellular drops, crank timing or push delays, so outside users wait until a real unit passes.
+- **0014** — Reverse of the company domain plus the product name. It can never change after the first Google Play upload (a new ID is a new app), and it's reused by Firebase (push), the Entra app registration (sign-in) and Play Console.
 - **0012** — The pilot is internal with a simulated device. Only changes that make it unsafe, unreliable or misleading to test without are done now; the rest are gate items for MVP or Prod batch 1.

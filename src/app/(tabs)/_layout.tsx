@@ -1,0 +1,23 @@
+import { NativeTabs } from 'expo-router/native-tabs';
+
+import { Brand } from '@/theme/colors';
+
+/** Bottom tabs: My generators · Alerts · Settings. Icons: Material (Android) and SF Symbols (iOS). */
+export default function TabsLayout() {
+  return (
+    <NativeTabs labelStyle={{ selected: { color: Brand.primary } }}>
+      <NativeTabs.Trigger name="index">
+        <NativeTabs.Trigger.Label>Generators</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon md="bolt" sf="bolt.fill" />
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="alerts">
+        <NativeTabs.Trigger.Label>Alerts</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon md="notifications" sf="bell.fill" />
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="settings">
+        <NativeTabs.Trigger.Label>Settings</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon md="settings" sf="gearshape.fill" />
+      </NativeTabs.Trigger>
+    </NativeTabs>
+  );
+}
