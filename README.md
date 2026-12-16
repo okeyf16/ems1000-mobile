@@ -42,12 +42,16 @@ npx expo start       # starts the dev server and shows a QR code
 - **In a browser:** press `w` in the terminal. Good for a quick look; the phone is the real test.
 - From PR #5 you'll install our own **test build** instead of Expo Go, because Microsoft sign-in and push alerts don't work in Expo Go.
 
-**Checks** (the same ones CI runs from PR #4):
+**Checks.** GitHub runs these automatically on every pull request (`.github/workflows/ci.yml`). Run them yourself with:
 
 ```bash
+npm run check        # all three below, in order
 npm run typecheck    # TypeScript strict
 npm run lint         # code style rules
+npm test             # tests (src/**/__tests__/*.test.ts)
 ```
+
+CI also checks the app still bundles for Android.
 
 ### Where things are
 
@@ -58,6 +62,7 @@ npm run lint         # code style rules
 | Appearance setting (System / Light / Dark) | `src/theme/theme-preference.tsx` |
 | See the API data shapes | `src/api/types.ts` (mirrors the [API contract](docs/api/pilot-api-contract.md)) |
 | Change the sample data | `src/mocks/devices.ts` |
+| Start/Stop/Reset button rules (and their tests) | `src/lib/command-rules.ts` · `src/lib/__tests__/` |
 | App name, ID, icons | `app.json` |
 
 `AGENTS.md` holds Expo's own notes for AI coding tools (from the Expo template).

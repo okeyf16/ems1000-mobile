@@ -1,0 +1,54 @@
+# Runs on every pull request and on every push to main.
+# A red ❌ on a PR means: don't merge until it's fixed. See docs/learning/L7-git-workflow.md.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A newer push to the same PR cancels the older, still-running check.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  EXPO_NO_TELEMETRY: 1
+  CI: 1
+
+jobs:
+  checks:
+    name: Typecheck · Lint · Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install (exact versions from package-lock.json)
+        run: npm ci
+      - name: Typecheck (TypeScript strict)
+        run: npm run typecheck
+      - name: Lint (code style rules)
+        run: npm run lint
+      - name: Tests
+        run: npm test -- --ci
+
+  android-bundle:
+    name: Android bundle builds
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Bundle the app for Android (same step a real build runs)
+        run: npx expo export --platform android --output-dir dist-android

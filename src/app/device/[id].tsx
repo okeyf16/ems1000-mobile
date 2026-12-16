@@ -2,30 +2,15 @@ import { Stack, useLocalSearchParams } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useDeviceState } from '@/api/queries';
-import type { DeviceStateResponse } from '@/api/types';
 import { DataAge } from '@/components/data-age';
 import { PlaceholderNote } from '@/components/placeholder-note';
 import { ReadingTile } from '@/components/reading-tile';
 import { Screen } from '@/components/screen';
 import { StateChip } from '@/components/state-chip';
+import { primaryAction } from '@/lib/command-rules';
 import { sampleDevices } from '@/mocks/devices';
 import { Brand, StateColors } from '@/theme/colors';
 import { useColors } from '@/theme/use-colors';
-
-/** Which command button to show, per contract rules (P2 makes them work). */
-function primaryAction(s: DeviceStateResponse): { label: string; enabled: boolean } {
-  if (s.link.connection_status === 'Offline') return { label: 'Start', enabled: false };
-  switch (s.status.run_state) {
-    case 'Fault':
-      return { label: 'Reset fault', enabled: true };
-    case 'Running':
-      return { label: 'Stop', enabled: true };
-    case 'Off':
-      return { label: 'Start', enabled: true };
-    default:
-      return { label: 'Please wait…', enabled: false };
-  }
-}
 
 export default function GeneratorDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -37,7 +22,7 @@ export default function GeneratorDetailScreen() {
   if (error || !s) return <Screen><Text style={{ color: StateColors.fault }}>Couldn&apos;t load this generator.</Text></Screen>;
 
   const r = s.readings;
-  const action = primaryAction(s);
+  const action = primaryAction(s.status.run_state, s.link.connection_status);
   const oilTone = r.oil_state === 'critical' ? StateColors.fault : r.oil_state === 'low' ? StateColors.transition : undefined;
   const fuelTone = r.fuel < 10 ? StateColors.fault : r.fuel < 25 ? StateColors.transition : undefined;
 

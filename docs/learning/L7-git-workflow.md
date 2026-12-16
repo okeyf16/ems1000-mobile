@@ -32,7 +32,12 @@ flowchart LR
 1. **`main` is always working.** Nobody commits straight to it; changes arrive only through a pull request (PR).
 2. **One branch = one change.** Name it by type: `feat/…` (new feature), `fix/…` (bug), `docs/…`, `chore/…` (tooling).
 3. **The PR is the conversation.** It shows exactly what changed, why, and how to test it. Your job as tester: install the build or preview, try it, then approve or comment.
-4. **CI is the robot reviewer.** On every PR, GitHub Actions runs type-check, lint and tests. Red = don't merge.
+4. **CI is the robot reviewer.** On every PR, GitHub Actions runs two checks. Red = don't merge.
+
+   | Check name on the PR | What it catches |
+   |---|---|
+   | **Typecheck · Lint · Tests** | Data used the wrong way (e.g. a number where text is expected), style slips, and broken rules (e.g. Start enabled while the generator is offline) |
+   | **Android bundle builds** | Anything that would stop the app being packaged for Android |
 5. **Commit messages say what and why:** `feat: grey out "updated X ago" after 150 s`, not `update`.
 
 ## 🧭 What you'd touch
