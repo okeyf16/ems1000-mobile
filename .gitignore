@@ -44,3 +44,4 @@ example
 
 # env (EXPO_PUBLIC_ values are bundled into the app, so never put secrets in them)
 .env
+dist-android/
