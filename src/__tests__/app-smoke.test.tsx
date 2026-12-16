@@ -33,5 +33,6 @@ describe('app smoke test (Android)', () => {
     expect(screen.getByText('Office backup')).toBeTruthy();
 
     app.unmount();
-  });
+    // Whole-app start is slow the first time on GitHub's machines (cold cache), so allow 60 s.
+  }, 60_000);
 });
