@@ -15,6 +15,11 @@ export const Palette = {
     background: '#F5F7FA',
     card: '#FFFFFF',
     border: '#DDE3EA',
+    accent: '#0B3D5C', // selected tab, highlighted choice
+    noteBg: '#FFF4E0', // "skeleton / placeholder" banners
+    noteText: '#6B4000',
+    faultBg: '#FDECEC', // fault warning box
+    faultText: '#C62828',
   },
   dark: {
     text: '#F2F5F8',
@@ -22,6 +27,11 @@ export const Palette = {
     background: '#0E141B',
     card: '#18212B',
     border: '#2A3542',
+    accent: '#7FB8E0',
+    noteBg: '#2E2410',
+    noteText: '#F2C879',
+    faultBg: '#3A1A1A',
+    faultText: '#FF8A80',
   },
 } as const;
 

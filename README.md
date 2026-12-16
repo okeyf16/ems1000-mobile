@@ -26,6 +26,7 @@ It talks to the EMS-1000 staging API, which relays commands to devices through A
 | See how the whole system fits together | [docs/learning/L1-how-the-system-fits.md](docs/learning/L1-how-the-system-fits.md) |
 | Know what the app sends to and gets from the API | [docs/api/pilot-api-contract.md](docs/api/pilot-api-contract.md) |
 | See why things were decided | [docs/decisions/README.md](docs/decisions/README.md) |
+| See the screens (light & dark) | [docs/design/README.md](docs/design/README.md) |
 | Learn the Git workflow used here | [docs/learning/L7-git-workflow.md](docs/learning/L7-git-workflow.md) |
 
 ## Run it (skeleton)
@@ -53,7 +54,8 @@ npm run lint         # code style rules
 | You want to… | Look in |
 |---|---|
 | Change a screen | `src/app/` (one file per screen) |
-| Change colours | `src/theme/colors.ts` |
+| Change colours (light & dark) | `src/theme/colors.ts` |
+| Appearance setting (System / Light / Dark) | `src/theme/theme-preference.tsx` |
 | See the API data shapes | `src/api/types.ts` (mirrors the [API contract](docs/api/pilot-api-contract.md)) |
 | Change the sample data | `src/mocks/devices.ts` |
 | App name, ID, icons | `app.json` |
