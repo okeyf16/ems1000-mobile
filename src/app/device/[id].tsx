@@ -51,8 +51,8 @@ export default function GeneratorDetailScreen() {
       </View>
 
       {s.status.faults.length > 0 ? (
-        <View style={[styles.faultBox, { borderColor: StateColors.fault }]}>
-          <Text style={styles.faultText}>⚠ Fault: {s.status.faults.join(', ')}. Generator is locked out until reset.</Text>
+        <View style={[styles.faultBox, { borderColor: StateColors.fault, backgroundColor: c.faultBg }]}>
+          <Text style={[styles.faultText, { color: c.faultText }]}>⚠ Fault: {s.status.faults.join(', ')}. Generator is locked out until reset.</Text>
         </View>
       ) : null}
 
@@ -86,8 +86,8 @@ export default function GeneratorDetailScreen() {
 
 const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  faultBox: { borderWidth: 1, borderRadius: 10, padding: 12, backgroundColor: '#FDECEC' },
-  faultText: { color: StateColors.fault, fontWeight: '700' },
+  faultBox: { borderWidth: 1, borderRadius: 10, padding: 12 },
+  faultText: { fontWeight: '700' },
   tiles: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 10 },
   action: { borderRadius: 12, paddingVertical: 16, alignItems: 'center' },
   actionText: { color: '#FFFFFF', fontSize: 18, fontWeight: '800' },

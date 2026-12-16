@@ -1,9 +1,7 @@
-import { useColorScheme } from 'react-native';
-
 import { Palette } from './colors';
+import { useThemePreference } from './theme-preference';
 
-/** Current light/dark palette. */
+/** Current light/dark palette, after the user's Appearance setting. */
 export function useColors() {
-  const scheme = useColorScheme();
-  return Palette[scheme === 'dark' ? 'dark' : 'light'];
+  return Palette[useThemePreference().scheme];
 }

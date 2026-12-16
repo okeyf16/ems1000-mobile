@@ -5,6 +5,7 @@ import { useSession } from '@/auth/session';
 import { PlaceholderNote } from '@/components/placeholder-note';
 import { Screen } from '@/components/screen';
 import { StateColors } from '@/theme/colors';
+import { type ThemePreference, useThemePreference } from '@/theme/theme-preference';
 import { useColors } from '@/theme/use-colors';
 
 /** Default push settings from the contract (faults on, warnings off). */
@@ -18,9 +19,16 @@ const ALERT_TOGGLES = [
   { key: 'frequency', label: '〰️ Frequency out of range', on: false },
 ];
 
+const APPEARANCE: { value: ThemePreference; label: string }[] = [
+  { value: 'system', label: '📱 System' },
+  { value: 'light', label: '☀️ Light' },
+  { value: 'dark', label: '🌙 Dark' },
+];
+
 export default function SettingsScreen() {
   const c = useColors();
   const { session, signOut } = useSession();
+  const { preference, setPreference } = useThemePreference();
 
   return (
     <Screen underTabs>
@@ -30,6 +38,26 @@ export default function SettingsScreen() {
         <Text style={[styles.section, { color: c.textSecondary }]}>SIGNED IN AS</Text>
         <Text style={{ color: c.text, fontSize: 16 }}>{session?.name}</Text>
         <Text style={{ color: c.textSecondary }}>{session?.email}</Text>
+      </View>
+
+      <View style={[styles.card, { backgroundColor: c.card, borderColor: c.border }]}>
+        <Text style={[styles.section, { color: c.textSecondary }]}>APPEARANCE</Text>
+        <View style={[styles.segment, { borderColor: c.border }]} accessibilityRole="radiogroup">
+          {APPEARANCE.map((o) => {
+            const selected = preference === o.value;
+            return (
+              <Pressable
+                key={o.value}
+                accessibilityRole="radio"
+                accessibilityState={{ selected }}
+                onPress={() => setPreference(o.value)}
+                style={[styles.segmentItem, selected && { backgroundColor: c.accent }]}>
+                <Text style={[styles.segmentText, { color: selected ? c.card : c.text }]}>{o.label}</Text>
+              </Pressable>
+            );
+          })}
+        </View>
+        <Text style={{ color: c.textSecondary, fontSize: 12 }}>System follows your phone&apos;s dark mode setting.</Text>
       </View>
 
       <View style={[styles.card, { backgroundColor: c.card, borderColor: c.border }]}>
@@ -62,6 +90,9 @@ const styles = StyleSheet.create({
   card: { borderWidth: 1, borderRadius: 12, padding: 14, gap: 8 },
   section: { fontSize: 12, fontWeight: '700', letterSpacing: 0.5 },
   toggleRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  segment: { flexDirection: 'row', borderWidth: 1, borderRadius: 10, overflow: 'hidden' },
+  segmentItem: { flex: 1, paddingVertical: 10, alignItems: 'center' },
+  segmentText: { fontWeight: '600' },
   signOut: { borderWidth: 1, borderColor: StateColors.fault, borderRadius: 10, padding: 14, alignItems: 'center' },
   signOutText: { color: StateColors.fault, fontWeight: '700', fontSize: 16 },
   version: { textAlign: 'center', fontSize: 12 },
